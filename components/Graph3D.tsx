@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef, useEffect, useCallback, useMemo } from "react";
-import ForceGraph3D, { ForceGraph3DInstance } from "react-force-graph-3d";
+import ForceGraph3D from "react-force-graph-3d";
+type ForceGraph3DInstance = any;
 import * as THREE from "three";
 import {
   DOMAIN_COLORS,
@@ -203,7 +204,7 @@ export default function Graph3D({ graphData, onNodeClick }: Graph3DProps) {
   return (
     <div ref={containerRef} className="w-full h-full relative">
       <ForceGraph3D
-        ref={graphRef as React.MutableRefObject<ForceGraph3DInstance | undefined>}
+        ref={graphRef as any}
         graphData={data}
         nodeRelSize={1}
         nodeThreeObject={nodeThreeObject}

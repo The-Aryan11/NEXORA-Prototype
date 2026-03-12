@@ -282,7 +282,7 @@ function QueryPanel({
             <div className="flex justify-end mb-3">
               <div className="glass-strong px-3 py-2 max-w-[85%] rounded-xl rounded-br-sm">
                 <p className="text-[11px] text-white">
-                  Analyze the cascading impact of US semiconductor sanctions on India&apos;s defense procurement pipeline and recommend strategic countermeasures.
+                  Analyze the cascading impact of US semiconductor sanctions on India&#39;s defense procurement pipeline and recommend strategic countermeasures.
                 </p>
               </div>
             </div>
