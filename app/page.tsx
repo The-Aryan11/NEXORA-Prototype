@@ -1,37 +1,13 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import dynamic from "next/dynamic";
 import TopNav from "@/components/TopNav";
 import Sidebar from "@/components/Sidebar";
 import IntelligencePanel from "@/components/IntelligencePanel";
 import SplashScreen from "@/components/SplashScreen";
+import Graph3D from "@/components/Graph3D";
 import { graphData, demoQueryResponse } from "@/lib/mockData";
 import type { GraphNodeWithCoords } from "@/lib/mockData";
-
-const Graph3D = dynamic(() => import("@/components/Graph3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex items-center justify-center h-full w-full">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative">
-          <div className="w-16 h-16 border-2 border-nexora-geopolitics/30 rounded-full animate-spin">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-nexora-geopolitics rounded-full" />
-          </div>
-          <div className="absolute inset-2 w-12 h-12 border-2 border-nexora-technology/20 rounded-full animate-spin" style={{ animationDirection: "reverse" }} />
-        </div>
-        <div className="flex flex-col items-center gap-1">
-          <span className="text-sm font-medium text-white/80 tracking-wider uppercase">
-            Initializing Knowledge Graph
-          </span>
-          <span className="text-xs text-slate-500">
-            Loading 3D intelligence topology...
-          </span>
-        </div>
-      </div>
-    </div>
-  ),
-});
 
 export default function DashboardPage() {
   const [showSplash, setShowSplash] = useState<boolean>(true);

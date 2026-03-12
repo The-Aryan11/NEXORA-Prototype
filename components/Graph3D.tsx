@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useCallback, useMemo } from "react";
-import ForceGraph3D from "react-force-graph-3d";
-type ForceGraph3DInstance = any;
+import dynamic from "next/dynamic";
 import * as THREE from "three";
 import {
   DOMAIN_COLORS,
@@ -11,6 +10,11 @@ import {
   type GraphNodeWithCoords,
   type Domain,
 } from "@/lib/mockData";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ForceGraph3D = dynamic(() => import("react-force-graph-3d").then((mod) => mod.default || mod), {
+  ssr: false,
+}) as any;
 
 interface Graph3DProps {
   graphData: {
@@ -22,7 +26,8 @@ interface Graph3DProps {
 
 export default function Graph3D({ graphData, onNodeClick }: Graph3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const graphRef = useRef<ForceGraph3DInstance | undefined>(undefined);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const graphRef = useRef<any>(null);
   const frameIdRef = useRef<number>(0);
   const angleRef = useRef<number>(0);
 
@@ -115,13 +120,21 @@ export default function Graph3D({ graphData, onNodeClick }: Graph3DProps) {
 
       ctx.fillStyle = "rgba(10, 22, 40, 0.75)";
       ctx.beginPath();
-      ctx.roundRect(pillX, pillY, pillWidth, pillHeight, 6);
+      if (ctx.roundRect) {
+        ctx.roundRect(pillX, pillY, pillWidth, pillHeight, 6);
+      } else {
+        ctx.rect(pillX, pillY, pillWidth, pillHeight);
+      }
       ctx.fill();
 
       ctx.strokeStyle = color + "40";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(pillX, pillY, pillWidth, pillHeight, 6);
+      if (ctx.roundRect) {
+        ctx.roundRect(pillX, pillY, pillWidth, pillHeight, 6);
+      } else {
+        ctx.rect(pillX, pillY, pillWidth, pillHeight);
+      }
       ctx.stroke();
 
       ctx.fillStyle = "#e2e8f0";
@@ -160,10 +173,12 @@ export default function Graph3D({ graphData, onNodeClick }: Graph3DProps) {
           1200
         );
         setTimeout(() => {
-          const cam = graphRef.current?.camera();
-          if (cam) {
-            angleRef.current = Math.atan2(cam.position.z, cam.position.x);
-          }
+          try {
+            const cam = graphRef.current?.camera?.();
+            if (cam) {
+              angleRef.current = Math.atan2(cam.position.z, cam.position.x);
+            }
+          } catch (_e) { /* ignore */ }
           function rotate() {
             if (graphRef.current) {
               angleRef.current += 0.0015;
@@ -204,7 +219,7 @@ export default function Graph3D({ graphData, onNodeClick }: Graph3DProps) {
   return (
     <div ref={containerRef} className="w-full h-full relative">
       <ForceGraph3D
-        ref={graphRef as any}
+        ref={graphRef}
         graphData={data}
         nodeRelSize={1}
         nodeThreeObject={nodeThreeObject}

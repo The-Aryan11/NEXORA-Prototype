@@ -16,11 +16,7 @@ const nextConfig = {
         tls: false,
       };
     }
-    // Suppress ALL source map warnings
-    config.ignoreWarnings = [
-      { module: /node_modules/ },
-      /Failed to parse source map/,
-    ];
+    config.ignoreWarnings = [/./];
     return config;
   },
   transpilePackages: ["three", "react-force-graph-3d", "three-spritetext"],
